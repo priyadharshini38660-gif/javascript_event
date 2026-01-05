@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Javascript Events Demo</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#0a1d37,#7a1f3d); /* dark blue + rose */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease;
+}
+
+.box{
+  width:380px;
+  padding:25px;
+  background:#ffffff;
+  border-radius:10px;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+button{
+  padding:10px;
+  width:48%;
+  cursor:pointer;
+}
+
+#msg{
+  text-align:center;
+  margin-top:15px;
+  font-size:16px;
+  color:#0a1d37;
+}
+</style>
+</head>
+
+<body onload="pageLoad()">
+
+<div class="box"
+     onmouseover="mouseOverBox()"
+     onmouseout="mouseOutBox()">
+
+<h2>Interactive Javascript Events Demo</h2>
+
+<form onsubmit="submitForm(event)" onreset="resetForm()">
+
+<input type="text" placeholder="Enter Name"
+       onfocus="focusInput(this)"
+       onblur="blurInput(this)"
+       onkeydown="keyDownEvent()">
+
+<input type="email" placeholder="Enter Email">
+
+<div style="display:flex;justify-content:space-between;">
+<button type="submit" onclick="clickEvent()">Submit</button>
+<button type="reset" ondblclick="doubleClick()">Reset</button>
+</div>
+
+</form>
+
+<div id="msg"></div>
+
+<!-- Sounds -->
+<audio id="clickSound">
+  <source src="https://www.soundjay.com/button/sounds/button-3.mp3" type="audio/mpeg">
+</audio>
+<audio id="dblClickSound">
+  <source src="https://www.soundjay.com/button/sounds/button-10.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+const box = document.querySelector(".box");
+const inputs = document.querySelectorAll("input");
+const msg = document.getElementById("msg");
+const clickSound = document.getElementById("clickSound");
+const dblClickSound = document.getElementById("dblClickSound");
+
+/* load */
+function pageLoad(){
+  msg.innerText = "Page loaded successfully";
+}
+
+/* focus */
+function focusInput(input){
+  box.style.background="#fce4ec"; // light rose
+}
+
+/* blur */
+function blurInput(input){
+  box.style.background="#ffffff";
+}
+
+/* keydown */
+function keyDownEvent(){
+  msg.innerText = "Typing detected (keydown event)";
+}
+
+/* click */
+function clickEvent(){
+  box.style.background="#e8f5e9"; // light green
+  document.body.style.background="linear-gradient(135deg,#00c6ff,#0072ff)";
+  msg.innerText="Submit button clicked";
+  clickSound.play();
+}
+
+/* dblclick */
+function doubleClick(){
+  box.style.background="#fff3e0"; // light orange
+  document.body.style.background="linear-gradient(135deg,#ffe259,#ffa751)";
+  alert("Reset button double clicked");
+  dblClickSound.play();
+}
+
+/* mouseover */
+function mouseOverBox(){
+  document.body.style.background="linear-gradient(135deg,#9be2ff,#fbc2eb)";
+}
+
+/* mouseout */
+function mouseOutBox(){
+  document.body.style.background="linear-gradient(135deg,#0a1d37,#7a1f3d)";
+}
+
+/* submit */
+function submitForm(e){
+  e.preventDefault();
+  msg.innerText="Form submitted using submit event";
+}
+
+/* reset */
+function resetForm(){
+  box.style.background="#ffffff";
+  msg.innerText="Form reset using reset event";
+}
+</script>
+
+</body>
+</html>
